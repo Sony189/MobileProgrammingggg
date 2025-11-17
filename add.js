@@ -25,35 +25,36 @@ function add() {
   let c = a + b;
   return c;
 }
+function displaySum() {
+  const total = add();
+  document.getElementById("toggleText1").innerHTML = "Sum: " + total;
+}
+
 function subtract() {
   let a = 2, b = 3;
   return a - b;
+}
+function displaySub() {
+  document.getElementById("toggleText2").innerHTML = "Difference: " + subtract();
 }
 
 function multiply() {
   let a = 2, b = 3;
   return a * b;
 }
-
-
+function displayMul() {
+  document.getElementById("toggleText3").innerHTML = "Product: " + multiply();
+}
 
 function divide() {
   let a = 6, b = 3;
   return a / b;
 }
-
-function displaySum() {
-  const total = add();
-  document.getElementById("toggleText1").innerHTML = "Sum: " + total;
-}
-function displaySub() {
-  document.getElementById("toggleText2").innerHTML = "Difference: " + subtract();
-}
-
-function displayMul() {
-  document.getElementById("toggleText3").innerHTML = "Product: " + multiply();
-}
-
 function displayDiv() {
   document.getElementById("toggleText4").innerHTML = "Quotient: " + divide();
 }
+
+
+
+
+

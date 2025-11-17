@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake Product Detection</title>
+<link rel="stylesheet" href="project.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<input type="checkbox" id="menu-toggle">
+
+<label for="menu-toggle" class="hamburger">&#9776;</label>
+
+<nav>
+  <ul id="menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#check">Check</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <img src="https://thumbs.dreamstime.com/b/word-fake-under-magnifying-lens-white-background-red-colored-font-concept-counterfeit-fake-duplicate-copy-work-products-29747193.jpg" alt="Product Image" class="product-img">
+  <h2>Fake Product Detection</h2>
+  <p>Enter your product code or use the camera to scan.</p>
+  
+  <div class="input-group">
+    <input type="text" id="productCode" placeholder="Enter product code">
+  </div>
+  
+  <button class="button" id="checkBtn">Check Product</button>
+  <button class="button" id="scanBtn">Scan with Camera</button>
+
+  <div id="camera-container" style="display:none; margin-top:15px;">
+    <video id="camera" width="300" height="200" autoplay></video>
+    <button class="button" id="closeCamera">Close Camera</button>
+  </div>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script src = "project.js"></script>
+
+
+</body>
+</html>
