@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake Product Detection</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f9f9fb;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      min-height: 100vh;
+      background: #ffffff;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    h2 {
+      text-align: center;
+      color: #7a1fa2;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-top: 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #7a1fa2;
+      border: none;
+      color: white;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .outline-btn {
+      background: transparent;
+      color: #7a1fa2;
+      border: 1px solid #7a1fa2;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 35px;
+      color: #7a1fa2;
+    }
+
+    .icon {
+      font-size: 60px;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .fake {
+      color: #c62828;
+    }
+
+    .genuine {
+      color: #2e7d32;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
+      border: 1px solid #ddd;
+      background: #000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIGN IN -->
+  <div class="screen active" id="login">
+    <h2>Sign In</h2>
+    <input placeholder="Email" id="loginEmail">
+    <input placeholder="Password" type="password" id="loginPassword">
+    <button onclick="go('home')">Sign In</button>
+    <button class="outline-btn">Login with Google</button>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen" id="home">
+    <h2>Fake Product Detection</h2>
+    <p>Quickly verify if a product is real or fake</p>
+    <div class="icon">🔍</div>
+
+    <button onclick="go('details')">Verify Product Details</button>
+    <button class="outline-btn" onclick="openScanner()">Scan Barcode</button>
+
+    <div class="footer">About &nbsp;|&nbsp; Support &nbsp;|&nbsp; Privacy</div>
+  </div>
+
+  <!-- PRODUCT DETAILS -->
+  <div class="screen" id="details">
+    <h2>Enter Product Code</h2>
+    <input id="productCode" placeholder="Enter Product Code">
+    <button onclick="checkProduct()">Check Product</button>
+    <button class="outline-btn" onclick="go('home')">Back Home</button>
+  </div>
+
+  <!-- SCAN PAGE -->
+  <div class="screen" id="scan">
+    <h2>Scan To Verify</h2>
+    <p>Point your camera at the barcode or QR code</p>
+
+    <video id="camera" autoplay playsinline></video>
+
+    <button onclick="mockScan()">Simulate Scan Result</button>
+    <button class="outline-btn" onclick="stopCamera()">Stop Camera &amp; Back</button>
+  </div>
+
+  <!-- FAKE RESULT -->
+  <div class="screen" id="fake">
+    <h2 class="fake">Fake Product Detected</h2>
+    <div class="icon fake">⚠️</div>
+    <p>
+      • Code not found<br>
+      • Invalid batch<br>
+      • Expired date
+    </p>
+    <button onclick="go('home')">Back Home</button>
+  </div>
+
+  <!-- GENUINE RESULT -->
+  <div class="screen" id="genuine">
+    <h2 class="genuine">Product is Genuine</h2>
+    <div class="icon genuine">✅</div>
+    <p>Your product is real!</p>
+    <button onclick="go('home')">Back Home</button>
+  </div>
+
+  <!-- LINK JS FILE -->
+  <script src="app.js"></script>
+</body>
+</html>
